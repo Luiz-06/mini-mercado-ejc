@@ -1,0 +1,64 @@
+{
+  "products": [
+    {
+      "id": "p1",
+      "code": "PRD-001",
+      "name": "Coca-Cola lata",
+      "category": "Bebidas",
+      "price": 6,
+      "stock": 24,
+      "minStock": 8,
+      "active": true,
+      "favorite": true
+    },
+    {
+      "id": "p2",
+      "code": "PRD-002",
+      "name": "Água mineral",
+      "category": "Bebidas",
+      "price": 3,
+      "stock": 42,
+      "minStock": 12,
+      "active": true,
+      "favorite": true
+    },
+    {
+      "id": "p3",
+      "code": "PRD-003",
+      "name": "Pastel",
+      "category": "Lanches",
+      "price": 8,
+      "stock": 18,
+      "minStock": 8,
+      "active": true,
+      "favorite": true
+    },
+    {
+      "id": "p4",
+      "code": "PRD-004",
+      "name": "Chocolate",
+      "category": "Doces",
+      "price": 4.5,
+      "stock": 7,
+      "minStock": 8,
+      "active": true,
+      "favorite": false
+    }
+  ],
+  "customers": [],
+  "sales": [],
+  "debts": [],
+  "users": [
+    {
+      "id": "u1",
+      "name": "Carlos Lima",
+      "email": "admin@ejc.com",
+      "passwordHash": "2e96c7894dbc6eaeed5b04e81c688d23:796f8add8c8932c394c1e93fd8383786608fa0c46f4890a747e0f1857dffb60a48cc12ad0ee94387b94e957ea8326390b945be078167120e24716a6da49ae891",
+      "role": "admin",
+      "active": true,
+      "createdAt": "2026-07-13T12:00:00.000Z"
+    }
+  ],
+  "cashSessions": [],
+  "stockMovements": []
+}
