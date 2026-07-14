@@ -12,6 +12,15 @@
       "role": "admin",
       "active": true,
       "createdAt": "2026-07-13T12:00:00.000Z"
+    },
+    {
+      "id": "8fd47d04-45e3-4a0f-ad5c-95eb5565aef3",
+      "name": "Vendedor",
+      "email": "vendedor@ejc.com",
+      "passwordHash": "dbea1ef819a750470f868a488d41799c:54328a1ad43531a7860531090957d7f527e6e216e1e29708681a3872151edb95c391f87f001992ef91a38c4650ee793e5f8308a3cfa9ce5faab41527367be571",
+      "role": "seller",
+      "active": true,
+      "createdAt": "2026-07-14T12:10:41.167Z"
     }
   ],
   "stockMovements": []
