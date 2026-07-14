@@ -1,23 +1,8 @@
 {
-  "products": [
-    {
-      "id": "p1",
-      "code": "PRD-001",
-      "name": "Coca-Cola lata",
-      "category": "Bebidas",
-      "price": 6,
-      "stock": 23,
-      "minStock": 8,
-      "active": true,
-      "favorite": true
-    }
-  ],
-  "customers": [
-  ],
-  "sales": [
-  ],
-  "debts": [
-  ],
+  "products": [],
+  "customers": [],
+  "sales": [],
+  "debts": [],
   "users": [
     {
       "id": "u1",
@@ -29,8 +14,6 @@
       "createdAt": "2026-07-13T12:00:00.000Z"
     }
   ],
-  "cashSessions": [
-  ],
-  "stockMovements": [
-  ]
+  "cashSessions": [],
+  "stockMovements": []
 }
