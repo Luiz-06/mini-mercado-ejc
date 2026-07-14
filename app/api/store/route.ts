@@ -57,6 +57,7 @@ export async function GET() {
         : database.sales.filter((sale) => sale.seller === user.name),
     debts: user.role === "admin" ? database.debts : [],
     seller: user.name,
+    role: user.role,
   });
 }
 
@@ -127,9 +128,6 @@ export async function POST(request: Request) {
           };
           database.customers.unshift(customer);
         }
-        const openCash = database.cashSessions.find(
-          (session) => session.userId === user.id && !session.closedAt,
-        );
         const sale = {
           id: randomUUID(),
           number:
@@ -142,7 +140,6 @@ export async function POST(request: Request) {
           total,
           items,
           seller: user.name,
-          cashSessionId: openCash?.id,
           createdAt: now,
           status: "completed" as const,
         };

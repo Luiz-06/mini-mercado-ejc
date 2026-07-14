@@ -11,14 +11,19 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeading } from "@/components/page-heading";
-import { StockBadge } from "@/components/status-badge";
 import { useStore } from "@/components/providers/store-provider";
 import { money } from "@/lib/format";
 import type { Product } from "@/lib/types";
 
 export default function StockPage() {
-  const { products, saveProduct, toggleProduct, adjustStock, deleteProduct } =
-    useStore();
+  const {
+    products,
+    role,
+    saveProduct,
+    toggleProduct,
+    adjustStock,
+    deleteProduct,
+  } = useStore();
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
   const [editing, setEditing] = useState<Product | null | "new">(null);
@@ -36,10 +41,6 @@ export default function StockPage() {
             (filter === "out" && p.stock === 0)),
       ),
     [products, search, filter],
-  );
-  const stockValue = products.reduce(
-    (sum, product) => sum + product.price * product.stock,
-    0,
   );
   const submitProduct = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -68,47 +69,16 @@ export default function StockPage() {
   return (
     <main className="page">
       <PageHeading
-        title="Produtos e estoque"
-        description="Controle o catálogo e as movimentações de estoque."
-        action={
+        title="Produtos"
+        action={role === "admin" ? (
           <button
             className="button button-primary"
             onClick={() => setEditing("new")}
           >
             <PackagePlus size={16} /> Novo produto
           </button>
-        }
+        ) : undefined}
       />
-      <section
-        className="stat-grid"
-        style={{
-          gridTemplateColumns: "repeat(4,minmax(0,1fr))",
-          marginBottom: 15,
-        }}
-      >
-        <article className="card stat-card">
-          <div className="stat-label">Produtos ativos</div>
-          <div className="stat-value">
-            {products.filter((p) => p.active).length}
-          </div>
-        </article>
-        <article className="card stat-card">
-          <div className="stat-label">Itens em estoque</div>
-          <div className="stat-value">
-            {products.reduce((s, p) => s + p.stock, 0)}
-          </div>
-        </article>
-        <article className="card stat-card">
-          <div className="stat-label">Estoque baixo</div>
-          <div className="stat-value" style={{ color: "var(--warning)" }}>
-            {products.filter((p) => p.stock <= p.minStock).length}
-          </div>
-        </article>
-        <article className="card stat-card">
-          <div className="stat-label">Valor em estoque</div>
-          <div className="stat-value">{money(stockValue)}</div>
-        </article>
-      </section>
       <div className="card">
         <div className="card-header" style={{ flexWrap: "wrap" }}>
           <div className="search-wrap" style={{ flex: "1 1 260px" }}>
@@ -135,52 +105,54 @@ export default function StockPage() {
           <table className="table">
             <thead>
               <tr>
-                <th>Código</th>
                 <th>Produto</th>
                 <th>Preço</th>
                 <th>Estoque</th>
-                <th>Status</th>
-                <th>Ativo</th>
-                <th>Ações</th>
+                <th>Visível na venda</th>
+                {role === "admin" && <th>Ações</th>}
               </tr>
             </thead>
             <tbody>
               {rows.map((product) => (
                 <tr key={product.id}>
-                  <td className="text-muted">{product.code}</td>
                   <td>
                     <b>{product.name}</b>
                     <div className="text-muted" style={{ fontSize: 10 }}>
-                      {product.category}
+                      {product.category} · {product.code}
                     </div>
                   </td>
                   <td>{money(product.price)}</td>
                   <td>
                     <b>{product.stock} un.</b>
-                    <div className="text-muted" style={{ fontSize: 9 }}>
-                      Mínimo: {product.minStock}
+                    <div
+                      className={
+                        product.stock <= product.minStock
+                          ? "badge warning"
+                          : "text-muted"
+                      }
+                      style={{ fontSize: 9, marginTop: 3 }}
+                    >
+                      {product.stock <= product.minStock
+                        ? "Estoque baixo"
+                        : `Mínimo ${product.minStock}`}
                     </div>
                   </td>
                   <td>
-                    <StockBadge
-                      stock={product.stock}
-                      minimum={product.minStock}
-                    />
+                    {role === "admin" ? (
+                      <button
+                        className={`badge ${product.active ? "success" : ""}`}
+                        style={{ border: 0 }}
+                        onClick={() =>
+                          void toggleProduct(product.id).catch(() =>
+                            toast.error("Não foi possível alterar o produto"),
+                          )
+                        }
+                      >
+                        {product.active ? "Sim" : "Não"}
+                      </button>
+                    ) : product.active ? "Sim" : "Não"}
                   </td>
-                  <td>
-                    <button
-                      className={`badge ${product.active ? "success" : ""}`}
-                      style={{ border: 0 }}
-                      onClick={() =>
-                        void toggleProduct(product.id).catch(() =>
-                          toast.error("Não foi possível alterar o produto"),
-                        )
-                      }
-                    >
-                      {product.active ? "Ativo" : "Inativo"}
-                    </button>
-                  </td>
-                  <td>
+                  {role === "admin" && <td>
                     <div style={{ display: "flex", gap: 6 }}>
                       <button
                         className="icon-button"
@@ -200,7 +172,7 @@ export default function StockPage() {
                         <Edit3 size={14} />
                       </button>
                     </div>
-                  </td>
+                  </td>}
                 </tr>
               ))}
             </tbody>

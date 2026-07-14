@@ -1,14 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 
 const protectedPaths = [
-  "/painel",
   "/vendas",
   "/estoque",
-  "/fiados",
-  "/clientes",
-  "/relatorios",
-  "/usuarios",
-  "/caixa",
   "/configuracoes",
 ];
 
@@ -23,14 +17,8 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/painel/:path*",
     "/vendas/:path*",
     "/estoque/:path*",
-    "/fiados/:path*",
-    "/clientes/:path*",
-    "/relatorios/:path*",
-    "/usuarios/:path*",
-    "/caixa/:path*",
     "/configuracoes/:path*",
   ],
 };

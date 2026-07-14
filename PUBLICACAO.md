@@ -60,8 +60,8 @@ Senha: 123456
 
 Assim que entrar:
 
-1. Abra **Configurações** e altere a senha.
-2. Abra **Usuários** e cadastre os vendedores.
+1. Abra **Ajustes** e altere a senha.
+2. Ainda em **Ajustes**, cadastre os vendedores.
 3. Revise os produtos e o estoque.
 4. Faça uma venda de teste.
 
@@ -71,5 +71,3 @@ Assim que entrar:
 - Ative e acompanhe os snapshots do disco no Render.
 - Antes do evento, guarde uma cópia de `database.json` fora da hospedagem.
 - Nunca publique duas instâncias usando esse banco JSON.
-
-Para usar Google Sheets, adicione também as três variáveis `GOOGLE_*` mostradas em `.env.example`.

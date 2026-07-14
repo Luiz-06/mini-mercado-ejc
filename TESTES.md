@@ -16,8 +16,8 @@ Abra `http://localhost:3000`.
 
 - [ ] Entre com `admin@ejc.com` e senha `123456`.
 - [ ] Uma senha errada deve ser recusada.
-- [ ] Em **Configurações**, altere a senha e entre novamente.
-- [ ] Cadastre um vendedor em **Usuários** e teste o acesso dele.
+- [ ] Em **Ajustes**, altere a senha e entre novamente.
+- [ ] Em **Ajustes**, cadastre um vendedor e teste o acesso dele.
 
 ## 3. Produtos e estoque
 
@@ -28,13 +28,11 @@ Abra `http://localhost:3000`.
 
 ## 4. Venda
 
-- [ ] Abra o caixa.
 - [ ] Faça uma venda em Dinheiro ou PIX.
 - [ ] Confirme a venda na lista e a redução do estoque.
 - [ ] Faça uma venda em **Fiado** e confirme a dívida.
 - [ ] Quite o fiado.
 - [ ] Cancele uma venda e confira a devolução do estoque.
-- [ ] Feche o caixa.
 
 ## 5. Persistência
 

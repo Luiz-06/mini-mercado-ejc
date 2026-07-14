@@ -15,6 +15,7 @@ import type {
   Product,
   Sale,
   SaleItem,
+  Role,
 } from "@/lib/types";
 
 interface NewSale {
@@ -31,6 +32,7 @@ interface StoreContextValue {
   sales: Sale[];
   debts: Debt[];
   seller: string;
+  role: Role;
   createSale: (sale: NewSale) => Promise<Sale>;
   saveProduct: (
     product: Partial<Product> & Pick<Product, "name" | "price" | "stock">,
@@ -53,6 +55,7 @@ interface StoreResponse {
   sales: Sale[];
   debts: Debt[];
   seller: string;
+  role: Role;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -72,6 +75,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [sales, setSales] = useState<Sale[]>([]);
   const [debts, setDebts] = useState<Debt[]>([]);
   const [seller, setSeller] = useState("Usuário");
+  const [role, setRole] = useState<Role>("seller");
 
   const loadStore = useCallback(async () => {
     const response = await fetch("/api/store", { cache: "no-store" });
@@ -83,6 +87,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     setSales(data.sales);
     setDebts(data.debts);
     setSeller(data.seller);
+    setRole(data.role);
   }, []);
 
   useEffect(() => {
@@ -154,6 +159,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         sales,
         debts,
         seller,
+        role,
         createSale,
         saveProduct,
         toggleProduct,

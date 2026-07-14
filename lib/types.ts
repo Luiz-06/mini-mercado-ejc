@@ -40,7 +40,6 @@ export interface Sale {
   total: number;
   items: SaleItem[];
   seller: string;
-  cashSessionId?: string;
   createdAt: string;
   status: "completed" | "cancelled";
 }
@@ -70,16 +69,6 @@ export interface User {
   createdAt: string;
 }
 
-export interface CashSession {
-  id: string;
-  userId: string;
-  operator: string;
-  openedAt: string;
-  openingAmount: number;
-  closedAt?: string;
-  closingAmount?: number;
-}
-
 export interface StockMovement {
   id: string;
   productId: string;
@@ -97,7 +86,6 @@ export interface Database {
   sales: Sale[];
   debts: Debt[];
   users: User[];
-  cashSessions: CashSession[];
   stockMovements: StockMovement[];
 }
 
